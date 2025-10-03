@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าล็อกอิน</title>
+    <style>
+        /* --- สไตล์สำหรับตกแต่งหน้าเว็บ --- */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* เพื่อให้ padding ไม่ขยายขนาดกล่อง */
+        }
+
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #error-message {
+            color: #dc3545;
+            margin-top: 1rem;
+            min-height: 20px; /* จองพื้นที่ไว้สำหรับข้อความ */
+        }
+
+        #main-content button {
+            background-color: #6c757d;
+        }
+        
+        #main-content button:hover {
+            background-color: #5a6268;
+        }
+        
+        /* --- คลาสสำหรับซ่อน/แสดงเนื้อหา --- */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-container" class="container">
+        <h2>เข้าสู่ระบบ</h2>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">ชื่อผู้ใช้:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">รหัสผ่าน:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">เข้าสู่ระบบ</button>
+            <p id="error-message"></p>
+        </form>
+    </div>
+
+    <div id="main-content" class="container hidden">
+        <h1>ยินดีต้อนรับสู่เว็บไซต์!</h1>
+        <p>คุณได้เข้าสู่ระบบสำเร็จแล้ว</p>
+        <br>
+        <button id="logout-button">ออกจากระบบ</button>
+    </div>
+
+    <script>
+    // ดึง Element ที่ต้องใช้งานจาก HTML
+    const loginForm = document.getElementById('login-form');
+    const errorMessage = document.getElementById('error-message');
+
+    // สร้าง Event Listener รอการกดปุ่ม "เข้าสู่ระบบ"
+    loginForm.addEventListener('submit', function(event) {
+        event.preventDefault(); // ป้องกันไม่ให้หน้าเว็บรีโหลด
+
+        // ดึงค่าจากช่องกรอกข้อมูล
+        const username = event.target.username.value;
+        const password = event.target.password.value;
+
+        // --- ส่วนตรวจสอบข้อมูล (คุณสามารถเปลี่ยนชื่อผู้ใช้และรหัสผ่านได้ที่นี่) ---
+        const correctUsername = 'admin';
+        const correctPassword = '123';
+        // --------------------------------------------------------------------
+
+        // ตรวจสอบข้อมูล และเปลี่ยนหน้าเว็บถ้าถูกต้อง
+        if (username === correctUsername && password === correctPassword) {
+            // ถ้าถูกต้อง: เปลี่ยนหน้าไปยังลิงก์ Google Script
+            console.log('Login สำเร็จ! กำลังเปลี่ยนหน้า...');
+            
+            // ✨ นี่คือส่วนที่แก้ไข ✨
+            window.location.href = 'https://krukaewjai.github.io/Balance-Report/';
+
+        } else {
+            // ถ้าไม่ถูกต้อง: แสดงข้อความแจ้งเตือน
+            console.log('Login ไม่สำเร็จ!');
+            errorMessage.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+        }
+    });
+</script>
+
+</body>
+</html>
